@@ -1,0 +1,30 @@
+plugins {
+    id 'maven-publish'
+}
+
+// Esto define el nombre que usará JitPack en el tag de la release
+group = 'com.github.CENTURYCLOUD'
+version = 'POI-LIBS-V1' 
+
+publishing {
+    publications {
+        // Primera librería remota: El motor base
+        poiCore(MavenPublication) {
+            groupId = 'com.github.CENTURYCLOUD'
+            artifactId = 'poi-android-core'
+            version = '1.0.0'
+            artifact("libs/poi-3.12-android-a.jar")
+        }
+        // Segunda librería remota: Los esquemas
+        poiSchemas(MavenPublication) {
+            groupId = 'com.github.CENTURYCLOUD'
+            artifactId = 'poi-android-schemas'
+            version = '1.0.0'
+            artifact("libs/poi-ooxml-schemas-3.12-20150511-a.jar")
+        }
+    }
+}
+
+// Estas tareas engañan a JitPack para que procese el empaquetado sin buscar código fuente Java
+task install { dependsOn publishToMavenLocal }
+task assemble {}
